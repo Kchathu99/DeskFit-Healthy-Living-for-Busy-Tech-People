@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -50,6 +50,8 @@ class _SignInScreenState extends State<SignInScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AuthIconTile(Icons.spa_outlined),
+                const SizedBox(height: 20),
                 const Text(
                   'Your next small step.',
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),

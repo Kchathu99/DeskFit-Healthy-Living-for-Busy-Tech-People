@@ -1,4 +1,44 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+
+import 'ui.dart';
+
+class AuthIconTile extends StatelessWidget {
+  final IconData icon;
+  const AuthIconTile(this.icon, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 52,
+    height: 52,
+    decoration: BoxDecoration(
+      color: context.soft,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Icon(icon, color: context.accent),
+  );
+}
+
+class InfoBox extends StatelessWidget {
+  final String text;
+  const InfoBox(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: context.soft,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.info_outline, size: 16, color: context.accent),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: const TextStyle(fontSize: 12.5))),
+      ],
+    ),
+  );
+}
 
 class BusyButton extends StatelessWidget {
   final String label;

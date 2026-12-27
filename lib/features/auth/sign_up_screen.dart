@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -59,6 +59,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AuthIconTile(Icons.person_add_alt),
+                const SizedBox(height: 20),
                 const Text(
                   'Make space for you.',
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),

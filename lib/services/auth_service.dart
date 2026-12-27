@@ -74,6 +74,76 @@ class AuthService extends ChangeNotifier {
 
   Future<void> signOut() => _auth.signOut();
 
+  // ---- Account management (used by the Profile screens) ----
+
+  Future<String?> updateName(String name) async {
+    try {
+      await _auth.currentUser!.updateDisplayName(name.trim());
+      await _auth.currentUser!.reload();
+      user = _auth.currentUser;
+      notifyListeners();
+      return null;
+    } catch (_) {
+      return 'Something went wrong. Please try again.';
+    }
+  }
+
+  Future<String?> reauth(String password) async {
+    final u = _auth.currentUser;
+    if (u == null || u.email == null) return 'Please sign in again.';
+    try {
+      await u.reauthenticateWithCredential(
+        EmailAuthProvider.credential(email: u.email!, password: password),
+      );
+      return null;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'invalid-credential' || e.code == 'wrong-password') {
+        return 'That password is not correct.';
+      }
+      return _message(e);
+    }
+  }
+
+  Future<String?> changePassword(String current, String next) async {
+    final err = await reauth(current);
+    if (err != null) return err;
+    try {
+      await _auth.currentUser!.updatePassword(next);
+      return null;
+    } on FirebaseAuthException catch (e) {
+      return _message(e);
+    }
+  }
+
+  Future<String?> changeEmail(String newEmail, String password) async {
+    final err = await reauth(password);
+    if (err != null) return err;
+    try {
+      await _auth.currentUser!.verifyBeforeUpdateEmail(newEmail.trim());
+      return null;
+    } on FirebaseAuthException catch (e) {
+      return _message(e);
+    }
+  }
+
+  Future<String?> sendVerification() async {
+    try {
+      await _auth.currentUser!.sendEmailVerification();
+      return null;
+    } on FirebaseAuthException catch (e) {
+      return _message(e);
+    }
+  }
+
+  Future<String?> deleteUser() async {
+    try {
+      await _auth.currentUser!.delete();
+      return null;
+    } on FirebaseAuthException catch (e) {
+      return _message(e);
+    }
+  }
+
   String _message(FirebaseAuthException e) {
     switch (e.code) {
       case 'invalid-credential':
@@ -88,6 +158,10 @@ class AuthService extends ChangeNotifier {
         return 'Please check your email address.';
       case 'network-request-failed':
         return 'No internet connection.';
+      case 'requires-recent-login':
+        return 'For your security, please sign out, sign in again and retry.';
+      case 'too-many-requests':
+        return 'Too many attempts. Please try again later.';
       default:
         return 'Something went wrong. Please try again.';
     }

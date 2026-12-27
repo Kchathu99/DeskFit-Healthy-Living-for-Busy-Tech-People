@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../services/auth_service.dart';
 
@@ -49,6 +48,8 @@ class _ForgotScreenState extends State<ForgotScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const AuthIconTile(Icons.key_outlined),
+              const SizedBox(height: 20),
               const Text(
                 "Let's get you back in.",
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
@@ -70,15 +71,10 @@ class _ForgotScreenState extends State<ForgotScreen> {
                 onPressed: _send,
               ),
               if (_sent)
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: kGreenSoft,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Text(
-                    'If an account matches this email, a reset link will arrive shortly.',
+                const Padding(
+                  padding: EdgeInsets.only(top: 16),
+                  child: InfoBox(
+                    'If an account matches this email, a reset link will arrive shortly. It expires in 30 minutes.',
                   ),
                 ),
             ],
